@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>djychang apps</title>
+<meta name="description" content="Small apps that run in your browser.">
+<meta name="theme-color" content="#F4F5F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316191C'/%3E%3Crect x='8' y='8' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='17' y='8' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='8' y='17' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='17' y='17' width='7' height='7' rx='2' fill='%23E0A448'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+:root{--bg:#F4F5F6;--ink:#16191C;--muted:#596068;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121416;--ink:#F0F2F3;--muted:#A0A7AE}}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(48px,9vh,104px) clamp(20px,4vw,40px) 64px}
+
+h1{margin:0;font-size:clamp(40px,6.4vw,72px);line-height:1.02;font-weight:650;font-stretch:84%;letter-spacing:-.015em;word-spacing:.04em;text-wrap:balance}
+.lede{margin:18px 0 0;color:var(--muted);font-size:19px;max-width:60ch;text-wrap:balance}
+
+.apps{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.apps>li{display:flex}
+
+/* Each app sets its own colors: --tile, --tile-ink, --tile-muted, --accent */
+.app{flex:1;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--tile);color:var(--tile-ink);text-decoration:none}
+.app:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.art{display:grid;place-items:center;padding:40px 40px 0}
+.art img{display:block;width:100%;max-width:420px;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.text{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:32px}
+.text h2{margin:0;font-size:32px;line-height:1.1;font-weight:650;font-stretch:84%;letter-spacing:-.015em}
+.text p{margin:12px 0 28px;color:var(--tile-muted);max-width:42ch}
+.open{margin-top:auto;padding:12px 22px;border-radius:12px;background:var(--accent);color:var(--tile);font-weight:600;line-height:1.4;transition:filter .2s}
+.app:hover .open{filter:brightness(1.1)}
+
+.string-art{--tile:#2B2520;--tile-ink:#F8F4EE;--tile-muted:#C9BFB3;--accent:#E0A448}
+.string-art img{border-radius:50%;border:8px solid #D9BB8C;box-shadow:0 24px 48px rgba(0,0,0,.4)}
+.string-art:hover img{transform:rotate(-4deg)}
+
+@media (min-width:761px){
+  /* A single app fills the row. Two or more form a grid. */
+  .apps>li:only-child{grid-column:1/-1}
+  li:only-child .app{flex-direction:row-reverse;align-items:center}
+  li:only-child .art{flex:0 0 48%;padding:48px 48px 48px 0}
+  li:only-child .text{padding:48px 32px 48px 56px}
+  li:only-child .text h2{font-size:clamp(36px,4.2vw,48px)}
+  li:only-child .open{margin-top:8px}
+}
+@media (max-width:760px){
+  .apps{grid-template-columns:minmax(0,1fr)}
+  .art{padding:28px 28px 0}
+  .text{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .art img,.open{transition:none}
+  .string-art:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Small apps for your browser</h1>
+  <p class="lede">Pick one and start using it. More will appear here over time.</p>
+
+  <!-- To add an app: copy one <li>, change the link, image and text, and give it a color class like .string-art above. -->
+  <ul class="apps">
+    <li>
+      <a class="app string-art" href="string-art-app.html">
+        <div class="art"><img src="assets/string-art.webp" width="840" height="840" alt="A dog’s face drawn with black thread on a round board"></div>
+        <div class="text">
+          <h2>String art simulator</h2>
+          <p>Turn a photo into a picture made of nails and thread. Preview it, print the nail template, then follow the winding guide. Your photo stays on your device.</p>
+          <span class="open">Open the simulator</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
